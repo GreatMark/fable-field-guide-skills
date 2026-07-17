@@ -1,10 +1,13 @@
 #!/bin/sh
 # Fable Field Guide — trigger sentinel (UserPromptSubmit hook)
 #
+# Claude Code compatibility hook. Codex intentionally uses
+# hooks/codex-hooks.json instead and relies on native skill matching so
+# negated, quoted, or metadata-only trigger phrases cannot force a skill.
+#
 # Scans the user prompt for high-precision trigger phrases and injects a
 # one-line reminder so the matching skill fires deterministically, even when
-# many skills are installed. Works in Claude Code and Codex. No match -> no
-# output, zero token overhead.
+# many skills are installed. No match -> no output, zero token overhead.
 # Fail-open: any error exits 0 and never blocks the session.
 
 # Scan at most the first 64 KB: trigger phrases appear at the start of a

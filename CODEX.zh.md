@@ -41,13 +41,16 @@ $change-quiz 解释这个分支并在合并前考考我。
 
 ## Hooks
 
-插件包含两个可选的生命周期 hook:
+Codex 插件有意只包含一个可选的生命周期 hook:
 
-- `UserPromptSubmit` 强化高精度触发词。
 - `PreToolUse` 在合并守门开启时提供建议性提醒。
 
+Claude Code 包仍包含 `UserPromptSubmit` 触发哨兵,但 Codex manifest 不会加载
+它。Codex 改用原生 description 匹配或显式 `$skill` 调用,避免否定提示、引用
+文本和 hook 元数据中的子串误触发。
+
 Codex 会要求你在运行新安装的 command hook 前进行审核。打开 `/hooks`,
-确认两个定义与本仓库一致后再信任。
+确认合并守门定义与本仓库一致后再信任。
 
 合并守门默认关闭。可以对当前 shell 开启:
 

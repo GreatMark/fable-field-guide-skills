@@ -140,13 +140,18 @@ cp -R fable-field-guide-skills/skills/* ~/.claude/skills/
 
 ## Hooks (Optional Automation)
 
-Installing the Claude Code or Codex plugin also registers two lightweight hooks — short, dependency-free POSIX shell scripts that fail open and never block your session (read them in [`hooks/`](./hooks/)):
+Hook registration is host-specific. Claude Code registers two lightweight
+hooks; Codex registers only the merge gate and relies on native skill matching
+or explicit `$skill` invocation. This prevents negated, quoted, or
+metadata-only trigger phrases from forcing a skill in Codex. All hook scripts
+are short, dependency-free POSIX shell and fail open (read them in
+[`hooks/`](./hooks/)):
 
-- **Trigger sentinel** (`UserPromptSubmit`, on by default) — when your prompt contains a high-precision trigger phrase ("blindspot pass", "盲区扫描", "interview me", "quiz me", …), it injects a one-line reminder so the matching skill fires deterministically, even with dozens of other skills installed. No match → no output, zero token overhead.
+- **Trigger sentinel** (Claude Code `UserPromptSubmit`, on by default) — when your prompt contains a high-precision trigger phrase ("blindspot pass", "盲区扫描", "interview me", "quiz me", …), it injects a one-line reminder so the matching skill fires deterministically, even with dozens of other skills installed. No match → no output, zero token overhead.
 - **Merge gate** (`PreToolUse` on Bash, **off by default**) — when enabled, a `git merge` / `gh pr merge` command triggers an advisory reminder of the field-guide rule: merge only after passing a change-quiz. It never blocks. Enable per shell with `export FABLE_MERGE_GATE=1`, or per project with `.claude/fable-merge-gate` for Claude Code and `.codex/fable-merge-gate` for Codex (the marker is checked relative to the session's working directory).
 
-Codex asks you to review newly installed command hooks before it runs them;
-inspect and trust them with `/hooks`. To turn all of this off, disable the
+Codex asks you to review its newly installed merge-gate command hook before it
+runs; inspect and trust it with `/hooks`. To turn all automation off, disable the
 plugin in its host. The Cursor and plain-skills installs (Options C/D) never
 register hooks — there, skills trigger from their descriptions only.
 

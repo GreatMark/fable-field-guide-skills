@@ -44,13 +44,17 @@ $change-quiz explain this branch and quiz me before I merge it.
 
 ## Hooks
 
-The plugin includes two optional lifecycle hooks:
+The Codex plugin intentionally includes one optional lifecycle hook:
 
-- `UserPromptSubmit` reinforces high-precision trigger phrases.
 - `PreToolUse` provides an advisory merge reminder when the merge gate is on.
 
+The Claude Code package also includes a `UserPromptSubmit` trigger sentinel,
+but the Codex manifest does not load it. Codex uses native description matching
+or explicit `$skill` invocation instead, avoiding substring false positives
+from negated prompts, quoted text, and hook metadata.
+
 Codex requires review before running newly installed command hooks. Open
-`/hooks`, inspect both definitions, and trust them if they match this repo.
+`/hooks`, inspect the merge-gate definition, and trust it if it matches this repo.
 
 The merge gate is off by default. Enable it for a shell session:
 

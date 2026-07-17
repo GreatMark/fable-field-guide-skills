@@ -1,5 +1,5 @@
 {
-  "description": "Fable Field Guide optional automation for Claude Code and Codex: deterministic skill triggering + opt-in merge gate. Both scripts are short, dependency-free POSIX shell and fail open.",
+  "description": "Fable Field Guide optional automation for Claude Code: deterministic skill triggering + opt-in merge gate. Both scripts are short, dependency-free POSIX shell and fail open.",
   "hooks": {
     "UserPromptSubmit": [
       {

@@ -1,0 +1,17 @@
+{
+  "description": "Fable Field Guide automation for Codex: native skill matching plus an opt-in advisory merge gate.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT:-$CLAUDE_PLUGIN_ROOT}\"/hooks/merge-gate.sh",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

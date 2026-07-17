@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Eight agent skills for finding your unknowns, compatible with Claude Code, Cursor, and Codex with GPT-5.6 Sol",
-    "version": "1.2.0"
+    "version": "1.2.1"
   },
   "plugins": [
     {
       "name": "fable-field-guide-skills",
       "source": "./",
       "description": "Find your unknowns before, during, and after implementation: blindspot-pass, design-directions, interview-me, reference-hunt, implementation-plan, implementation-notes, pitch-explainer, change-quiz",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": {
         "name": "GreatMark"
       },

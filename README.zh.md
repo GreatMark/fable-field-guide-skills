@@ -140,13 +140,16 @@ cp -R fable-field-guide-skills/skills/* ~/.claude/skills/
 
 ## Hooks(可选自动化)
 
-安装 Claude Code 或 Codex 插件时会同时注册两个轻量 hook——超短、零依赖的 POSIX shell 脚本,fail-open,绝不阻塞会话(源码见 [`hooks/`](./hooks/)):
+hook 按宿主分别注册。Claude Code 注册两个轻量 hook;Codex 只注册合并守门,
+skill 触发改用原生 description 匹配或显式 `$skill` 调用。这样,否定句、引用
+文本或元数据中的触发词不会在 Codex 中强制加载 skill。所有 hook 脚本都很短、
+零依赖、fail-open(源码见 [`hooks/`](./hooks/)):
 
-- **触发哨兵**(`UserPromptSubmit`,默认开启)—— 当你的消息包含高精度触发词("blindspot pass"、"盲区扫描"、"interview me"、"考考我"……)时,注入一行提醒,让对应 skill 确定性触发——即使你装了几十个其他 skill 也不会漏。未命中则零输出、零 token 开销。
+- **触发哨兵**(仅 Claude Code 的 `UserPromptSubmit`,默认开启)—— 当你的消息包含高精度触发词("blindspot pass"、"盲区扫描"、"interview me"、"考考我"……)时,注入一行提醒,让对应 skill 确定性触发——即使你装了几十个其他 skill 也不会漏。未命中则零输出、零 token 开销。
 - **合并守门**(`PreToolUse` on Bash,**默认关闭**)—— 开启后,检测到 `git merge` / `gh pr merge` 命令时注入一条建议性提醒:实战指南的规矩是通过 change-quiz 才合并。仅提醒,绝不拦截。按 shell 开启:`export FABLE_MERGE_GATE=1`;按项目开启时,Claude Code 使用 `.claude/fable-merge-gate`,Codex 使用 `.codex/fable-merge-gate`(标记文件按会话工作目录相对路径检查)。
 
-Codex 会要求你在首次运行新安装的 command hook 前进行审核;可用 `/hooks`
-检查并信任它们。想全部关掉,在对应宿主中禁用插件即可。Cursor 和纯 skills
+Codex 会要求你在首次运行新安装的合并守门 command hook 前进行审核;可用
+`/hooks` 检查并信任它。想关闭全部自动化,在对应宿主中禁用插件即可。Cursor 和纯 skills
 安装方式(选项 C/D)不会注册任何 hook——那里 skill 只靠 description 触发。
 
 ## 核心洞察
