@@ -33,8 +33,11 @@ something. Give them things to react to, cheaply, before touching real code.
    or interaction model — not one design with four color schemes. Before
    building, put all directions on one shared set of axes (layout
    philosophy, density, hierarchy, interaction model) and state each
-   direction's position on them; every pair of directions must sit at
-   opposite ends of at least one axis.
+   direction's position on them in the reply where you present the
+   directions — the axis table is shown evidence, not a private judgment.
+   Every pair of directions must sit at opposite ends of at least one
+   axis, and the table marks which direction deliberately pushes beyond
+   the user's stated taste (see Rules) and on which axis.
 3. Deliver as self-contained HTML: inline CSS/JS, realistic fake data
    hardcoded inline (in the language of the conversation), no build step,
    no network calls. Aim for high-fidelity visuals — the user should react

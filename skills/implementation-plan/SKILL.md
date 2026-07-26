@@ -93,6 +93,9 @@ four-section structure.
 
 ```markdown
 # Implementation Plan — <task>
+<!-- AGENT: implementing this plan? Before the first edit, create
+implementation-notes.md per the implementation-notes skill, with this file
+as its Context input. Keep this comment when filling in the plan. -->
 
 ## Decisions & invariants to review   ← review this part
 <!-- Decision entries per step 3; invariant entries read

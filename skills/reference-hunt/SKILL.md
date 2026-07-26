@@ -25,7 +25,10 @@ telling. The best reference is source code.
    propose 2-3 candidate references yourself — from the codebase, vendored
    dependencies, or well-known open-source implementations — and let the user
    pick. One short message, not an interview.
-2. **Read the real implementation.** Locate the source in this order:
+2. **Read the real implementation.** Check the reference's license before
+   opening any source (the license rule below changes *how* you may read —
+   it must run first, not after implementing). Then locate the source in
+   this order:
    `node_modules`/vendored copies inside the project → the package's
    repository at the installed version (`npm view <pkg> repository` or the
    ecosystem's equivalent, then fetch the tagged file) → GitHub code search
@@ -49,7 +52,8 @@ telling. The best reference is source code.
      Context and your own deliberate deviations under Decisions in
      `implementation-notes.md` (per the implementation-notes skill);
    - otherwise write it to `porting-checklist.md` in the project root,
-     headed by the reference name+version, then the five dimensions; if
+     headed by the reference name+version+license, then the five
+     dimensions; if
      planning comes next, hand that file to implementation-plan as an
      input. Do not commit it unless the user asks; in a git repo, exclude
      it locally:
@@ -82,6 +86,12 @@ telling. The best reference is source code.
 
 ## Rules
 
+- Cite only what you actually opened in this session. If the source could
+  not be fetched and you implement from prior knowledge of it, that is a
+  downgrade, not a hunt: say so, mark the result "reconstructed from
+  memory, not read", never attach concrete file paths or versions to
+  memory, and tag each taking-list line with its source — read / tests /
+  observed / memory.
 - Never copy code verbatim from an external reference — port semantics and
   match the project's style. Check the reference's license first (LICENSE
   file, package.json, or `npm view <pkg> license`): permissive

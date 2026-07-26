@@ -63,7 +63,8 @@ check "落地方案" "implementation-plan"
 check "implementation notes" "implementation-notes"
 check "实现笔记" "implementation-notes"
 check "pitch doc" "pitch-explainer"
-check "explainer" "pitch-explainer"
+check "pitch explainer" "pitch-explainer"
+check "write an explainer" "pitch-explainer"
 check "提案文档" "pitch-explainer"
 check "打包给评审" "pitch-explainer"
 check "汇报材料" "pitch-explainer"
@@ -78,5 +79,5 @@ matches=${matches# }
 
 # Invariant: the format string below must never contain user data — only
 # $matches (a closed set of hardcoded skill names) is interpolated.
-printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"[FIELD GUIDE] Trigger phrase detected. Before responding, load and follow the matching installed skill(s): %s"}}\n' "$matches"
+printf '{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"[FIELD GUIDE] Trigger phrase detected. Before responding, load the matching installed skill(s) and check whether they apply (honor their Not-for clauses); follow only the ones that do: %s"}}\n' "$matches"
 exit 0

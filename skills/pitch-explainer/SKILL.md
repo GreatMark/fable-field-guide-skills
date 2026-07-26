@@ -85,6 +85,11 @@ succeeds when the reviewer's first question is already answered in it.
   it "target"), an implementation-notes measurement, or a measurement you
   run now and record (git stats, a timed run, a quick benchmark — usually
   cheap for an agent). Never present spec targets as measured results.
+- The same applies to non-numeric evidence: any transcript, worked
+  input→output example, or before/after output embedded in the doc must
+  come from a command actually run in this session — include the command
+  inline so the reviewer can re-run it. Composing one by hand is faking
+  media, no matter how plausible it reads.
 - If a number the reviewer will ask for cannot be measured cheaply, state
   the claim qualitatively, mark it "not yet measured", and put the
   measurement plan in The ask — never invent, never go silent.
