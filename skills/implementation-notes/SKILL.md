@@ -86,9 +86,10 @@ planning session should know.
 
 ## Rules
 
-- If the change is a single commit's worth of work with no written plan to
-  deviate from, skip the file — say so in one line and just do the work.
-  Deviations cannot exist without a plan.
+- If the change is a single commit's worth of work with no plan — written
+  or agreed in chat — to deviate from, skip the file — say so in one line
+  and just do the work. Deviations cannot exist without a plan; a plan
+  that lives only in chat still counts as one.
 - An explicit user opt-out ("别整笔记", "no notes file") overrides
   PROACTIVELY: skip the file and keep deviations visible in chat instead.
 - Never silently deviate from the agreed plan; every deviation gets an entry.

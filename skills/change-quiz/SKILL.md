@@ -48,7 +48,9 @@ then verify it.
 3. **End the file with a quiz**: 5-8 questions, answers hidden until clicked.
    Each question gets a "show answer" disclosure plus a self-check checkbox;
    a fixed score bar tracks N/total and turns green only when total > 0 and
-   every box is checked — an empty quiz must never display as passed. State
+   every box is checked — an empty quiz must never display as passed (the
+   pass predicate is `total > 0 && checked === total`; `checked === total`
+   alone shows an empty quiz as green). State
    in the report that checkboxes are self-assessment only; the authoritative
    pass is the in-chat grading. Target the parts most likely to surprise:
    - behavior that depends on existing code paths, not just new code
@@ -77,8 +79,11 @@ then verify it.
      the user the quiz is unpassed before running the merge (advisory only —
      never refuse an explicit instruction).
    - After a pass: offer to delete `change-report.html`, or mark it passed
-     by inserting `<!-- FIELD-GUIDE-QUIZ-PASSED <YYYY-MM-DD> -->` as the
-     file's first line, so the merge-gate hook stops reminding. If the
+     by inserting `<!-- FIELD-GUIDE-QUIZ-PASSED <YYYY-MM-DD> graded
+     <N>/<total> -->` as the file's first line, so the merge-gate hook
+     stops reminding. Write this marker only after a graded pass (or a
+     spot-checked self-serve pass) actually happened in this session;
+     writing it to silence the hook is fabricating a pass. If the
      change now needs explaining to reviewers, that handoff is
      pitch-explainer.
 
